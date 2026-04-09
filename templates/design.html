@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Design</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact light-hero">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Design and Craft</p>
+                <h1>Form, material, and silence.</h1>
+                <p class="hero-copy">Every surface of {{ product.name }} is considered to express calm capability. The result is a device that feels carved, not assembled.</p>
+            </div>
+        </section>
+
+        <section class="story-stack">
+            <article class="story-panel">
+                <div class="story-copy">
+                    <p class="eyebrow">01 Material</p>
+                    <h2>Machined from a single premium shell.</h2>
+                    <p>A unibody metal enclosure gives the product density, rigidity, and visual purity while reducing seams and visual noise.</p>
+                </div>
+                <div class="story-visual material-1"></div>
+            </article>
+
+            <article class="story-panel reverse">
+                <div class="story-copy">
+                    <p class="eyebrow">02 Finish</p>
+                    <h2>Three finishes. One refined identity.</h2>
+                    <p>Silver, Space Black, and Midnight Blue are tuned with subtle depth and low-gloss control to preserve sophistication under every light.</p>
+                </div>
+                <div class="story-visual material-2"></div>
+            </article>
+
+            <article class="story-panel">
+                <div class="story-copy">
+                    <p class="eyebrow">03 Detail</p>
+                    <h2>Ventilation, hidden in plain sight.</h2>
+                    <p>The thermal architecture is integrated into the geometry, allowing airflow to move efficiently without interrupting the silhouette.</p>
+                </div>
+                <div class="story-visual material-3"></div>
+            </article>
+
+            <article class="story-panel reverse">
+                <div class="story-copy">
+                    <p class="eyebrow">04 Presence</p>
+                    <h2>Engineered to elevate the whole desk.</h2>
+                    <p>The proportions are quiet but confident, giving {{ product.name }} the visual weight of a flagship product without unnecessary excess.</p>
+                </div>
+                <div class="story-visual material-4"></div>
+            </article>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card">
+                <p class="eyebrow">Continue the story</p>
+                <h2>See how design meets performance.</h2>
+                <p>Premium craftsmanship is only complete when it enables a faster, more intelligent experience.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="/performance">Explore performance</a>
+                    <a class="btn btn-secondary" href="/configure">Buy</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

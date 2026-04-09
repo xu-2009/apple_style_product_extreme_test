@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether — About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact">
+            <div class="page-hero-inner">
+                <p class="eyebrow">About Aether</p>
+                <h1>Technology shaped by restraint.</h1>
+                <p class="hero-copy">We build high-end consumer electronics that merge clarity, emotion, and precision. Our belief is simple: advanced products should feel calm, capable, and deeply intentional.</p>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="about-grid">
+                <article class="about-card">
+                    <h2>Brand philosophy</h2>
+                    <p>We pursue a premium technology experience defined not by excess, but by confidence, balance, and permanence.</p>
+                </article>
+                <article class="about-card">
+                    <h2>Product philosophy</h2>
+                    <p>Every product is designed to become a center of gravity in daily life—useful, precise, and quietly aspirational.</p>
+                </article>
+                <article class="about-card">
+                    <h2>Design thinking</h2>
+                    <p>Materials, interfaces, and proportions are refined until only what matters remains visible.</p>
+                </article>
+                <article class="about-card">
+                    <h2>Future direction</h2>
+                    <p>We imagine a world where intelligence is integrated naturally, privacy is foundational, and the workspace feels more human.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="immersive-section dark">
+            <div class="showcase-panel panel-about"></div>
+            <div class="section-text">
+                <p class="eyebrow">The idea behind {{ product.name }}</p>
+                <h2>A flagship made for clarity.</h2>
+                <p>{{ product.name }} reflects our belief that premium devices should carry emotional simplicity even when the technology inside is extraordinarily advanced.</p>
+                <a class="text-link light-link" href="/product">Discover the product</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

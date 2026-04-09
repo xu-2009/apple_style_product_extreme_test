@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Checkout</p>
+                <h1>Review your order.</h1>
+                <p class="hero-copy">A premium purchase experience with a clear summary of your selected configuration and delivery details.</p>
+            </div>
+        </section>
+
+        {% if success %}
+        <section class="success-banner">
+            <div class="success-card">
+                <p class="eyebrow">Order confirmed</p>
+                <h2>Thank you for choosing {{ summary.product }}.</h2>
+                <p>Your purchase request has been received successfully. A confirmation email will be sent shortly.</p>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="checkout-section">
+            <div class="checkout-layout">
+                <div class="checkout-main">
+                    <form action="/checkout" method="post" class="checkout-form">
+                        <input type="hidden" name="finish" value="{{ summary.selected['Finish'] }}">
+                        <input type="hidden" name="processor" value="{{ summary.selected['Processor Tier'] }}">
+                        <input type="hidden" name="memory" value="{{ summary.selected['Memory'] }}">
+                        <input type="hidden" name="storage" value="{{ summary.selected['Storage'] }}">
+                        {% if summary.selected['Accessories'] != 'None' %}
+                            {% for accessory in summary.selected['Accessories'].split(', ') %}
+                            <input type="hidden" name="accessories" value="{{ accessory }}">
+                            {% endfor %}
+                        {% endif %}
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="full_name">Full Name</label>
+                                <input id="full_name" name="full_name" type="text" placeholder="Your full name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="field full">
+                                <label for="address">Address</label>
+                                <input id="address" name="address" type="text" placeholder="Street address" required>
+                            </div>
+                            <div class="field">
+                                <label for="city">City</label>
+                                <input id="city" name="city" type="text" placeholder="City" required>
+                            </div>
+                            <div class="field">
+                                <label for="country">Country</label>
+                                <input id="country" name="country" type="text" placeholder="Country" required>
+                            </div>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <a class="btn btn-secondary" href="/configure">Back</a>
+                            <button class="btn btn-primary" type="submit">Place Order</button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="checkout-sidebar">
+                    <div class="summary-box">
+                        <p class="eyebrow">Order Summary</p>
+                        <h3>{{ summary.product }}</h3>
+                        <div class="summary-listing">
+                            <div class="line-item"><span>Finish</span><strong>{{ summary.selected['Finish'] }}</strong></div>
+                            <div class="line-item"><span>Processor Tier</span><strong>{{ summary.selected['Processor Tier'] }}</strong></div>
+                            <div class="line-item"><span>Memory</span><strong>{{ summary.selected['Memory'] }}</strong></div>
+                            <div class="line-item"><span>Storage</span><strong>{{ summary.selected['Storage'] }}</strong></div>
+                            <div class="line-item"><span>Accessories</span><strong>{{ summary.selected['Accessories'] }}</strong></div>
+                        </div>
+                        <hr>
+                        <div class="line-item"><span>Product</span><strong>{{ summary.subtotal }}</strong></div>
+                        <div class="line-item"><span>Shipping</span><strong>{{ summary.shipping }}</strong></div>
+                        <div class="line-item total-line"><span>Total</span><strong>{{ summary.total }}</strong></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

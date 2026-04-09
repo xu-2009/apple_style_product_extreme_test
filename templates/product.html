@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Product</p>
+                <h1>{{ product.name }}</h1>
+                <p class="hero-subtitle">The intelligent desktop core for an uncompromising workspace.</p>
+                <p class="hero-copy">{{ product.intro }}</p>
+            </div>
+        </section>
+
+        <section class="spec-summary">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label">Starting Price</span>
+                    <strong>{{ product.starting_price_text }}</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Compute</span>
+                    <strong>Adaptive multi-core architecture</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Connectivity</span>
+                    <strong>Wi‑Fi 7 · Thunderbolt 5 · UWB</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Display Support</span>
+                    <strong>Up to 4 displays, up to 8K</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="section-intro">
+                <p class="eyebrow">Overview</p>
+                <h2>Made to disappear into your workflow and redefine it at the same time.</h2>
+                <p>{{ product.name }} merges premium industrial design, quiet sustained performance, and ambient intelligence into one iconic object.</p>
+            </div>
+        </section>
+
+        <section class="feature-grid-section">
+            <div class="feature-grid two">
+                {% for item in product.highlights %}
+                <article class="feature-card light tall">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.text }}</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="immersive-section dark">
+            <div class="showcase-panel panel-product"></div>
+            <div class="section-text">
+                <p class="eyebrow">Why it matters</p>
+                <h2>A premium product page, not a store shelf.</h2>
+                <p>This is not defined by checkboxes. It is defined by the calm confidence of a device built to be central, enduring, and unmistakably advanced.</p>
+                <a class="text-link light-link" href="/configure">Configure Aether One</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

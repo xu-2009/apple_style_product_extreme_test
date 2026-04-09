@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Configure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Configure</p>
+                <h1>Choose your {{ product.name }}.</h1>
+                <p class="hero-copy">Starting at {{ base_price }}. Select a finish, processor tier, memory, storage, and accessories. Each configuration is designed to feel unmistakably premium.</p>
+            </div>
+        </section>
+
+        <section class="configure-section">
+            <form action="/checkout" method="get" class="configure-form">
+                <div class="config-layout">
+                    <div class="config-main">
+                        <div class="config-group">
+                            <h2>{{ options.finish.label }}</h2>
+                            <div class="option-grid three">
+                                {% for choice in options.finish.choices %}
+                                <label class="option-card">
+                                    <input type="radio" name="finish" value="{{ choice.value }}" {% if loop.first %}checked{% endif %}>
+                                    <span class="option-title">{{ choice.value }}</span>
+                                    <span class="option-description">{{ choice.description }}</span>
+                                    <span class="option-price">{% if choice.price == 0 %}Included{% else %}+ ${{ choice.price }}{% endif %}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <h2>{{ options.processor.label }}</h2>
+                            <div class="option-grid three">
+                                {% for choice in options.processor.choices %}
+                                <label class="option-card">
+                                    <input type="radio" name="processor" value="{{ choice.value }}" {% if loop.first %}checked{% endif %}>
+                                    <span class="option-title">{{ choice.value }}</span>
+                                    <span class="option-description">{{ choice.description }}</span>
+                                    <span class="option-price">{% if choice.price == 0 %}Included{% else %}+ ${{ choice.price }}{% endif %}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <h2>{{ options.memory.label }}</h2>
+                            <div class="option-grid three">
+                                {% for choice in options.memory.choices %}
+                                <label class="option-card">
+                                    <input type="radio" name="memory" value="{{ choice.value }}" {% if loop.first %}checked{% endif %}>
+                                    <span class="option-title">{{ choice.value }}</span>
+                                    <span class="option-description">{{ choice.description }}</span>
+                                    <span class="option-price">{% if choice.price == 0 %}Included{% else %}+ ${{ choice.price }}{% endif %}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <h2>{{ options.storage.label }}</h2>
+                            <div class="option-grid three">
+                                {% for choice in options.storage.choices %}
+                                <label class="option-card">
+                                    <input type="radio" name="storage" value="{{ choice.value }}" {% if loop.first %}checked{% endif %}>
+                                    <span class="option-title">{{ choice.value }}</span>
+                                    <span class="option-description">{{ choice.description }}</span>
+                                    <span class="option-price">{% if choice.price == 0 %}Included{% else %}+ ${{ choice.price }}{% endif %}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <h2>{{ options.accessories.label }}</h2>
+                            <div class="option-grid three">
+                                {% for choice in options.accessories.choices %}
+                                <label class="option-card accessory-card">
+                                    <input type="checkbox" name="accessories" value="{{ choice.value }}">
+                                    <span class="option-title">{{ choice.value }}</span>
+                                    <span class="option-description">{{ choice.description }}</span>
+                                    <span class="option-price">+ ${{ choice.price }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="config-sidebar">
+                        <div class="summary-box sticky">
+                            <p class="eyebrow">Starting price</p>
+                            <h3>{{ base_price }}</h3>
+                            <p>Final total updates on the checkout summary page. Taxes are not included in this demo.</p>
+                            <ul class="summary-list">
+                                <li>Premium unibody enclosure</li>
+                                <li>Adaptive compute architecture</li>
+                                <li>Private on-device intelligence</li>
+                                <li>Free express delivery</li>
+                            </ul>
+                            <button type="submit" class="btn btn-primary full-width">Continue</button>
+                        </div>
+                    </aside>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

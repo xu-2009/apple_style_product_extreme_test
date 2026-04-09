@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Compare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero compact light-hero">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Compare</p>
+                <h1>Find the right Aether desktop core.</h1>
+                <p class="hero-copy">Compare {{ product.name }} with earlier fictional models to see how the latest generation advances performance, intelligence, and connectivity.</p>
+            </div>
+        </section>
+
+        <section class="compare-section">
+            <div class="compare-table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            {% for model in models %}
+                            <th>{{ model.name }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Performance</td>
+                            {% for model in models %}
+                            <td>{{ model.performance }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <td>Display Support</td>
+                            {% for model in models %}
+                            <td>{{ model.display }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <td>AI Features</td>
+                            {% for model in models %}
+                            <td>{{ model.ai }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <td>Connectivity</td>
+                            {% for model in models %}
+                            <td>{{ model.connectivity }}</td>
+                            {% endfor %}
+                        </tr>
+                        <tr>
+                            <td>Price</td>
+                            {% for model in models %}
+                            <td>{{ model.price }}</td>
+                            {% endfor %}
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card">
+                <p class="eyebrow">The latest generation</p>
+                <h2>{{ product.name }} is the most complete expression of the platform yet.</h2>
+                <p>Configure the newest model for advanced performance, premium finishes, and a more intelligent desktop experience.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="/configure">Buy {{ product.name }}</a>
+                    <a class="btn btn-secondary" href="/product">Learn more</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

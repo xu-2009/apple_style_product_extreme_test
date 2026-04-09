@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Performance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="/">Aether</a>
+            <nav class="nav-links">
+                <a href="/product">Product</a>
+                <a href="/design">Design</a>
+                <a href="/performance">Performance</a>
+                <a href="/compare">Compare</a>
+                <a href="/about">About</a>
+                <a class="nav-buy" href="/configure">Buy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero performance-hero">
+            <div class="page-hero-inner">
+                <p class="eyebrow">Performance</p>
+                <h1>Effortless at rest. Extreme when needed.</h1>
+                <p class="hero-copy">{{ product.name }} is built for sustained speed, lower latency, faster intelligence, and a workflow that feels instantly responsive from end to end.</p>
+            </div>
+        </section>
+
+        <section class="feature-grid-section">
+            <div class="feature-grid three">
+                <article class="feature-card dark tall">
+                    <h3>Adaptive compute engine</h3>
+                    <p>Dynamic workload balancing delivers fast response in everyday use and sustained throughput under pressure.</p>
+                </article>
+                <article class="feature-card dark tall">
+                    <h3>Private AI acceleration</h3>
+                    <p>Run contextual features and local intelligence workflows with high efficiency and low delay.</p>
+                </article>
+                <article class="feature-card dark tall">
+                    <h3>Quiet thermal architecture</h3>
+                    <p>Advanced airflow and material design keep performance stable without breaking focus.</p>
+                </article>
+                <article class="feature-card light tall">
+                    <h3>Unified memory speed</h3>
+                    <p>High-bandwidth memory reduces friction across creative apps, multitasking, and intelligent workflows.</p>
+                </article>
+                <article class="feature-card light tall">
+                    <h3>Next-generation connectivity</h3>
+                    <p>Thunderbolt 5, Wi‑Fi 7, and low-latency wireless standards keep the desk ready for modern expansion.</p>
+                </article>
+                <article class="feature-card light tall">
+                    <h3>Multi-display confidence</h3>
+                    <p>Drive advanced display configurations with clarity, stability, and room to scale.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="specs-section">
+            <div class="section-intro">
+                <p class="eyebrow">Specifications</p>
+                <h2>Flagship foundations.</h2>
+            </div>
+            <div class="spec-table">
+                <div class="spec-row"><span>Processor Tiers</span><strong>Standard / Pro / Ultra</strong></div>
+                <div class="spec-row"><span>Memory</span><strong>16GB / 32GB / 64GB unified memory</strong></div>
+                <div class="spec-row"><span>Storage</span><strong>512GB / 1TB / 2TB SSD</strong></div>
+                <div class="spec-row"><span>Display Support</span><strong>Up to 4 external displays, up to 8K</strong></div>
+                <div class="spec-row"><span>Connectivity</span><strong>Wi‑Fi 7, Thunderbolt 5, Bluetooth, UWB</strong></div>
+                <div class="spec-row"><span>Acoustics</span><strong>Engineered for near-silent operation</strong></div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card">
+                <p class="eyebrow">Build your system</p>
+                <h2>Choose the performance that fits your ambition.</h2>
+                <p>Select your processor tier, memory, storage, and accessories in a clear premium purchase experience.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="/configure">Configure</a>
+                    <a class="btn btn-secondary" href="/compare">Compare models</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
